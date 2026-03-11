@@ -88,54 +88,108 @@ Objective: at least 5 users with multiple bookings / 80% of listings active thro
 
 **Montreal, Quebec** — one city only
 
-**Why:**
-- High commercial vacancy (5.2%) = supply ready
-- Dense, walkable neighborhoods ideal for testing
-- Strong creative community (music, photo, sports)
+**Why Montreal:**
+- High commercial real estate vacancy means available indoor spaces
+- Active soccer community with year-round demand
+- Dense, accessible neighborhoods across the island
 - Manageable size to reach critical mass
-- You can personally onboard hosts
 
-## 7.2 Space Types (MVP)
+---
 
-**Launch with 3 categories:**
+## 7.2 Space Type (MVP)
 
-| Category | Examples |
-|----------|----------|
-| Music | Rehearsal studios, practice rooms, recording spaces |
-| Photo/Video | Studios, content creation spaces, cyclorama walls |
-| Sports | Soccer, basketball, badminton, squash courts |
+**Launch with ONE space type: Indoor Soccer Courts**
 
-**Why these three:**
-- Clear hourly use case
-- Existing supply in Montreal
-- Defined customer segments you can reach
-- Easy to verify quality (photos tell the story)
+| Facility Type | Examples |
+|---------------|----------|
+| Indoor soccer domes | Indoor turf facilities with full-size or 5v5 fields |
+| Indoor turf centers | Dedicated soccer centers with multiple courts |
+| Multi-sport gyms | School gyms, college facilities with indoor markings |
+| Outdoor fields | Parks and municipal fields (when weather permits) |
 
-**Out of scope for MVP:**
-- Event spaces (too complex)
-- Meeting rooms (crowded market)
-- Dance studios (add later)
-- Residential spaces (trust/safety)
+**Why just soccer:**
+- Verified demand through existing recreational leagues
+- Recurring bookings: teams need weekly slots, programs run for months
+- Group bookings: teams of 12+ players = higher transaction value
+- Pain point confirmed: current booking requires emails, phone calls, spreadsheets
+- Simple inventory: court dimensions are standardized, availability is the main variable
+
+**Explicitly out of scope for MVP:**
+- Other sports (add post-launch)
+- Music studios
+- Photo studios
+- Event spaces
+- Residential spaces
+
+---
 
 ## 7.3 Supply Target
 
-**50 active listings at launch**
+**15 active indoor soccer court listings at launch**
 
-Breakdown:
-- 20 music studios
-- 15 photo studios
-- 15 sports courts
+Breakdown by facility type:
+- 5 indoor soccer centers
+- 5 school/university gyms with evening/weekend availability
+- 5 community center courts
 
 **Quality bar (every listing must have):**
-- Minimum 5 photos
-- Clear hourly rate
-- Availability calendar filled
-- Complete amenities list
+- Minimum 5 photos showing the court
+- Clear hourly rate (evening/weekend rates may differ)
+- Availability calendar filled (focus on evenings 6pm-midnight, weekends)
+- Amenities listed: change rooms, parking, equipment rental
 - Host verified (email + phone)
+
+**How to source them:**
+- Direct outreach to existing facilities across Montreal
+- Contact local soccer associations for field reservations
+- Offer free 3-month listing period
+- Help with photos and calendar setup
+
+---
 
 ## 7.4 Renter Target
 
 **Early adopters:**
-- Musicians needing practice space (20-35)
-- Content creators/photographers (20-40)
-- Amateur sports teams/organizers (25-45)
+
+| Segment | Description |
+|---------|-------------|
+| Adult recreational leagues | Teams needing weekly slots for their seasons |
+| Youth competitive programs | U13-U18 teams training multiple times per week |
+| Adult pickup groups | Regular "drop-in" style games |
+| Casual friend groups | Friends organizing weekend games |
+
+**Location:** Within 15km of downtown Montreal
+**Behavior:** Currently coordinating via email, phone, WhatsApp, spreadsheets
+**Pain point:** Unreliable manual process, no instant confirmation, limited comparison
+
+---
+
+## 7.5 Success Metrics for Scope
+
+| Metric | Target |
+|--------|--------|
+| Active listings | 15 at launch |
+| Completed bookings | 15 within first 30 days |
+| Unique teams/renters | 10+ within first 30 days |
+| Recurring bookings | 5+ teams booking weekly |
+| Listing completion rate | 80% (5+ photos, calendar set) |
+| Average booking value | $80+ (team bookings) |
+
+---
+
+## 7.6 Post-MVP Expansion
+
+1. **Phase 1:** Add outdoor soccer fields (parks, municipal fields)
+2. **Phase 2:** Add other sports (basketball, badminton, volleyball) in same facilities
+3. **Phase 3:** Expand to Toronto
+4. **Phase 4:** Add music and photography studios
+
+---
+
+## 7.7 Why This Works
+
+- One space type = simple engineering (availability calendar, booking logic)
+- Verified demand = leagues already exist, facilities already operate
+- Clear pain point = current process is manual and fragmented
+- Recurring revenue = teams book weekly, programs run for months
+- Network effects = every team tells other teams, every facility sees utilization increase
