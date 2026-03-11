@@ -103,7 +103,7 @@ Objective: at least 5 users with multiple bookings / 80% of listings active thro
 |----------|----------|
 | Music | Rehearsal studios, practice rooms, recording spaces |
 | Photo/Video | Studios, content creation spaces, cyclorama walls |
-| Sports | Soccer (futsal), basketball, badminton, squash courts |
+| Sports | Soccer, basketball, badminton, squash courts |
 
 **Why these three:**
 - Clear hourly use case
