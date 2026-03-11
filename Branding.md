@@ -1,12 +1,45 @@
 # 1. Application Name
 
+Final selection: Spave
+
 # 2. Tagline
+
+Final selection: You had the idea, We have the space
 
 # 3. Tone/Personality
 
+**Empowering **- "You had the idea, We have the space" puts the user first
+**Energetic **- matches the activities (sports, music, creation)
+**Local **- feels like it belongs to your city, not a corporate giant
+**Straightforward **- no fluff, just getting people into the right spaces
+
 # 4. Target Audience Characteristics
 
+Renters:
+* Spontaneous but organized (they plan, but last-minute happens very often)
+* Experience-seekers (value moments over objects)
+* Mobile-first (will book on phones)
+* Price-conscious but will pay for convenience
+* Leave reviews (love sharing finds)
+* Young (active people, looking to exercise, have fun or grow their hobbies/careers)
+
+Hosts:
+* Pragmatic (want to see ROI)
+* Busy (no time for manual management)
+* Trust-sensitive (need to know their space is safe)
+* Local business owners or passionate individuals
+* Appreciate simplicity (set it and forget it)
+* Slightly older (most likely not tech-savvy)
+
 # 5. Visual Direction
+
+## 5.1 Colors
+
+## 5.2 Typography
+
+## 5.3 Logo
+
+## 5.4 Imagery
 
 # 6. Inspiration
 
