@@ -95,8 +95,6 @@ Objective: at least 5 users with multiple bookings / 80% of listings active thro
 - Manageable size to reach critical mass
 - You can personally onboard hosts
 
----
-
 ## 7.2 Space Types (MVP)
 
 **Launch with 3 categories:**
@@ -119,8 +117,6 @@ Objective: at least 5 users with multiple bookings / 80% of listings active thro
 - Dance studios (add later)
 - Residential spaces (trust/safety)
 
----
-
 ## 7.3 Supply Target
 
 **50 active listings at launch**
@@ -136,8 +132,6 @@ Breakdown:
 - Availability calendar filled
 - Complete amenities list
 - Host verified (email + phone)
-
----
 
 ## 7.4 Renter Target
 
