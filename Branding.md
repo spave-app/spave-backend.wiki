@@ -8,10 +8,13 @@ Final selection: You had the idea, We have the space
 
 # 3. Tone/Personality
 
-**Empowering **- "You had the idea, We have the space" puts the user first
-**Energetic **- matches the activities (sports, music, creation)
-**Local **- feels like it belongs to your city, not a corporate giant
-**Straightforward **- no fluff, just getting people into the right spaces
+**Empowering** - "You had the idea, We have the space" puts the user first
+
+**Energetic** - matches the activities (sports, music, creation)
+
+**Local** - feels like it belongs to your city, not a corporate giant
+
+**Straightforward** - no fluff, just getting people into the right spaces
 
 # 4. Target Audience Characteristics
 
@@ -34,6 +37,13 @@ Hosts:
 # 5. Visual Direction
 
 ## 5.1 Colors
+
+#76043D Crimson Violet - CTAs, links, selected states, logo
+#F7F7F7 Bright Snow - card backgrounds, search bars
+#FFFFFF White - main backgrounds
+#DDDDDD Alabaster Grey - borders, dividers
+#717171 Dim Grey - secondary text, labels
+#222222 Carbon Black - primary text, headings
 
 ## 5.2 Typography
 
