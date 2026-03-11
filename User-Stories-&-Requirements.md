@@ -40,7 +40,7 @@ The safety foundation. Basic verification (email, phone) builds initial trust. V
 
 ---
 
-### 2.1 Epic 1: Authentication
+## 2.1 Epic 1: Authentication
 
 | ID | User Story | Acceptance Criteria |
 |----|------------|---------------------|
@@ -53,7 +53,7 @@ The safety foundation. Basic verification (email, phone) builds initial trust. V
 
 ---
 
-### 2.2 Epic 2: Listing (Host)
+## 2.2 Epic 2: Listing (Host)
 
 | ID | User Story | Acceptance Criteria |
 |----|------------|---------------------|
@@ -72,7 +72,7 @@ The safety foundation. Basic verification (email, phone) builds initial trust. V
 
 ---
 
-### 2.3 Epic 3: Listing (Renter)
+## 2.3 Epic 3: Listing (Renter)
 
 | ID | User Story | Acceptance Criteria |
 |----|------------|---------------------|
@@ -91,7 +91,7 @@ The safety foundation. Basic verification (email, phone) builds initial trust. V
 
 ---
 
-### 2.4 Epic 4: Booking
+## 2.4 Epic 4: Booking
 
 | ID | User Story | Acceptance Criteria |
 |----|------------|---------------------|
@@ -106,7 +106,7 @@ The safety foundation. Basic verification (email, phone) builds initial trust. V
 
 ---
 
-### 2.5 Epic 5: Management
+## 2.5 Epic 5: Management
 
 | ID | User Story | Acceptance Criteria |
 |----|------------|---------------------|
@@ -124,7 +124,7 @@ The safety foundation. Basic verification (email, phone) builds initial trust. V
 
 ---
 
-### 2.6 Epic 6: Check-in/out
+## 2.6 Epic 6: Check-in/out
 
 | ID | User Story | Acceptance Criteria |
 |----|------------|---------------------|
@@ -137,7 +137,7 @@ The safety foundation. Basic verification (email, phone) builds initial trust. V
 
 ---
 
-### 2.7 Epic 7: Payment
+## 2.7 Epic 7: Payment
 
 | ID | User Story | Acceptance Criteria |
 |----|------------|---------------------|
@@ -151,7 +151,7 @@ The safety foundation. Basic verification (email, phone) builds initial trust. V
 
 ---
 
-### 2.8 Epic 8: Reviews
+## 2.8 Epic 8: Reviews
 
 | ID | User Story | Acceptance Criteria |
 |----|------------|---------------------|
@@ -164,7 +164,7 @@ The safety foundation. Basic verification (email, phone) builds initial trust. V
 
 ---
 
-### 2.9 Epic 9: Verification
+## 2.9 Epic 9: Verification
 
 | ID | User Story | Acceptance Criteria |
 |----|------------|---------------------|
@@ -174,10 +174,153 @@ The safety foundation. Basic verification (email, phone) builds initial trust. V
 | 9.4 | As a renter, I want to see verified hosts so I trust the court listing | - Same badge on host profiles<br>- Badge visible on listing page<br>- Encourages hosts to verify |
 | 9.5 | As a host, I want to verify my identity with ID so I can build more trust | - ID upload option (v2)<br>- Selfie match (v2)<br>- "ID verified" badge<br>- Higher trust score |
 | 9.6 | As a platform, I want to flag unverified users so trust is maintained | - Visual indicator for unverified (gray badge)<br>- Tooltip explaining verification benefits<br>- Prompt to verify in profile |
-```
 
-# 3. Business Rules
+# 3. Edge Cases
 
-# 4. Edge Cases
+---
 
-# 6. Data Requirements
+## 3.1 Booking & Availability
+
+| ID | Edge Case | Handling |
+|----|-----------|----------|
+| EC1.1 | Two users book the same slot simultaneously | - Implement database-level locking<br>- Second user sees "Sorry, this slot was just booked"<br>- Suggest alternative nearby times<br>- Offer to notify if slot becomes available |
+| EC1.2 | User selects a time slot that crosses midnight | - Support bookings up to 11:59pm only (MVP)<br>- If needed, treat as two separate bookings |
+| EC1.3 | User tries to book a slot that just passed (e.g., 7:00pm when it's 7:02pm) | - Disable past times in picker<br>- If somehow submitted, show error: "Selected time has passed" |
+| EC1.4 | Host sets availability but forgets to block holidays | - Default reminder to check calendar before long weekends<br>- Host dashboard shows "upcoming unblocked dates" warning |
+| EC1.5 | Booking request expires (host doesn't respond within 24h) | - Auto-decline the request<br>- Notify renter: "Host didn't respond in time"<br>- Release any provisional hold on calendar |
+| EC1.6 | Renter doesn't pay within 24h of host approval | - Release the slot back to available<br>- Notify host: "Renter didn't complete payment"<br>- No penalty to renter (MVP) |
+| EC1.7 | Host accidentally double-books due to external calendar | - Manual override via support<br>- Host must cancel one booking<br>- Affected renter gets full refund + credit |
+
+---
+
+## 3.2 Check-in/out
+
+| ID | Edge Case | Handling |
+|----|-----------|----------|
+| EC2.1 | Renter arrives and can't access the court (wrong code, locked gate) | - Emergency contact number in booking details<br>- In-app chat with host<br>- If no response, support escalates<br>- Full refund if can't access |
+| EC2.2 | Renter never shows up (no-show) | - Host waits 30min past start time<br>- Host marks "No-show" in dashboard<br>- Host still gets paid<br>- Renter gets warning (v2: penalty) |
+| EC2.3 | Host isn't present and renter can't find the court | - GPS coordinates in access instructions<br>- Host phone number provided<br>- Photo of entrance in instructions |
+| EC2.4 | Renter stays late (overtime) | - Host can request overtime payment (v2)<br>- MVP: host messages renter<br>- If excessive, host can report |
+| EC2.5 | Renter leaves early | - Check-out still at scheduled end time<br>- No early release of payment<br>- Host can still re-enter early? (host discretion) |
+| EC2.6 | Renter checks in but host never confirms check-out | - Auto-checkout 2h after end time<br>- Payment released automatically<br>- Both parties notified |
+| EC2.7 | Weather cancellation for outdoor court | - Host sets weather policy in listing<br>- Free cancellation if rain (X hours before)<br>- Refund processed automatically |
+
+---
+
+## 3.3 Payment & Refunds
+
+| ID | Edge Case | Handling |
+|----|-----------|----------|
+| EC3.1 | Payment succeeds but booking fails to create | - Log error, notify devs immediately<br>- Automatic refund within 24h<br>- Support follows up with user |
+| EC3.2 | Card declined at booking | - Clear error message: "Card declined. Try another card."<br>- No hold on calendar<br>- User can retry with different card |
+| EC3.3 | Renter cancels within 24h of booking | - No refund (MVP)<br>- Host still gets paid<br>- Calendar slot now available for rebooking |
+| EC3.4 | Renter cancels with >24h notice | - Full refund to renter<br>- Host notified, slot released<br>- No penalty to host |
+| EC3.5 | Host cancels confirmed booking | - Full refund to renter<br>- Host penalty: listing paused temporarily? (v2)<br>- Renter notified immediately<br>- Offer similar court suggestion |
+| EC3.6 | Payout fails (host bank info incorrect) | - Email host: "Update payment details"<br>- Hold funds until resolved<br>- Retry every 3 days |
+| EC3.7 | Dispute/chargeback from renter | - Freeze host payout<br>- Support reviews case<br>- Evidence collected from both sides<br>- Manual resolution |
+| EC3.8 | Platform fee calculation off by pennies | - Round to nearest cent<br>- Log discrepancy for audit<br>- Stripe handles most precision |
+
+---
+
+## 3.4 User Accounts
+
+| ID | Edge Case | Handling |
+|----|-----------|----------|
+| EC4.1 | User signs up with Google then later tries email signup | - Check if email exists<br>- Prompt: "Account already exists. Log in?"<br>- Merge accounts? (v2) |
+| EC4.2 | User tries to book without verifying email | - Allow booking (MVP)<br>- Show banner: "Verify email to get booking updates"<br>- Resend verification option |
+| EC4.3 | User deletes account with active bookings | - Prevent deletion: "You have active bookings"<br>- Option to cancel all first<br>- Support override |
+| EC4.4 | User logs in on new device | - Email notification: "New login detected"<br>- No 2FA (MVP)<br>- Session management in settings |
+| EC4.5 | Phone number already used by another account | - Prevent duplicate phone numbers<br>- Prompt: "Account exists. Log in instead?"<br>- Offer password reset |
+| EC4.6 | User hasn't logged in for 12+ months | - Inactive account flag<br>- Can still log in normally<br>- No auto-deletion (MVP) |
+
+---
+
+## 3.5 Listings
+
+| ID | Edge Case | Handling |
+|----|-----------|----------|
+| EC5.1 | Host uploads inappropriate photos | - Report listing button for users<br>- Admin review queue<br>- Temporary hide until reviewed<br>- Host warning/suspension |
+| EC5.2 | Host publishes incomplete listing (missing photos, no availability) | - Prevent publish until minimum requirements met<br>- Show: "Add X more photos to publish"<br>- Draft saved automatically |
+| EC5.3 | Duplicate listings for same court | - Support merges or flags duplicate<br>- Warning to host<br>- Keep the one with more complete info |
+| EC5.4 | Host wants to temporarily pause listing | - "Pause listing" toggle in dashboard<br>- Listing disappears from search<br>- Existing bookings honored |
+| EC5.5 | Host changes address after having bookings | - Prevent address change if future bookings exist<br>- Support override for corrections<br>- Notify affected renters |
+| EC5.6 | Court is permanently closed | - Host can archive/delete listing<br>- Future bookings auto-cancelled with refunds<br>- No new bookings allowed |
+
+---
+
+## 3.6 Search & Discovery
+
+| ID | Edge Case | Handling |
+|----|-----------|----------|
+| EC6.1 | No courts found in user's search area | - Show "No courts found" message<br>- Expand radius suggestion<br>- Offer to notify when new courts added |
+| EC6.2 | User searches with misspelled neighborhood | - "Did you mean...?" suggestion<br>- Fuzzy matching for common areas<br>- Show zero results with correction |
+| EC6.3 | User location services off | - Show manual search prompt<br>- Default to Montreal center<br>- Remember preference |
+| EC6.4 | Filters return zero results | - Show "No courts match filters"<br>- Suggest removing some filters<br>- One-click "clear all filters" |
+| EC6.5 | Map pins overlap at same location | - Cluster pins at zoom level<br>- Show count in cluster<br>- Expand on zoom in |
+
+---
+
+## 3.7 Reviews
+
+| ID | Edge Case | Handling |
+|----|-----------|----------|
+| EC7.1 | One party reviews but other never does | - After 14 days, publish the single review<br>- Show "pending" indicator?<br>- Reminder emails at 3, 7, 10 days |
+| EC7.2 | Review contains offensive language | - Report button<br>- Admin review within 24h<br>- Remove if violating terms<br>- Warning to reviewer |
+| EC7.3 | User tries to review same booking twice | - Prevent duplicate reviews<br>- Show "You already reviewed"<br>- Option to edit within 24h |
+| EC7.4 | Fake review from user who didn't book | - Reviews only allowed after confirmed booking<br>- System prevents unverified reviews |
+| EC7.5 | Host reviews renter who never showed up | - Allow review based on no-show<br>- Review reflects "no-show" status<br>- Other hosts see this |
+| EC7.6 | Average rating calculation with few reviews | - Show (X reviews) next to stars<br>- Don't show average if <3 reviews?<br>- Option to hide until threshold met |
+
+---
+
+### 3.8 Technical & System
+
+| ID | Edge Case | Handling |
+|----|-----------|----------|
+| EC8.1 | Server goes down during booking | - Payment fails gracefully<br>- User sees "Try again" message<br>- Booking not created<br>- Log error for investigation |
+| EC8.2 | Stripe API unavailable | - Show maintenance message<br>- Disable booking temporarily<br>- Retry logic with exponential backoff |
+| EC8.3 | SMS verification fails to send | - Offer email verification as backup<br>- Retry after 60 seconds<br>- Support can manually verify |
+| EC8.4 | Email notifications not delivered | - In-app notification center<br>- User can check there<br>- Resend option in profile |
+| EC8.5 | Database connection timeout | - Show friendly error page<br>- Log error<br>- Notify dev team |
+| EC8.6 | User on slow connection (2G/3G) | - Optimize images<br>- Lazy loading<br>- Show loading states |
+| EC8.7 | App accessed on desktop vs mobile | - Responsive design<br>- Different layout but same functionality<br>- Tested on both |
+
+---
+
+## 3.9 Fraud & Abuse
+
+| ID | Edge Case | Handling |
+|----|-----------|----------|
+| EC9.1 | User creates multiple fake accounts | - Rate limit signups per IP/device<br>- Manual review of suspicious accounts<br>- Ban patterns |
+| EC9.2 | Fake booking to harass host | - Report button on bookings<br>- Support investigates<br>- Refund and block user |
+| EC9.3 | Host cancels frequently to rent off-platform | - Track cancellation rate<br>- Warning after X cancellations<br>- Listing suspended (v2) |
+| EC9.4 | User tries to pay outside platform | - Message filtering for contact info? (v2)<br>- Terms violation warning<br>- Account suspension |
+| EC9.5 | Stolen credit card used | - Stripe fraud detection<br>- Refund to rightful owner<br>- Host not penalized |
+| EC9.6 | Bot scraping listings | - Rate limiting on API<br>- CAPTCHA for repeated searches<br>- Block suspicious IPs |
+
+---
+
+## 3.10 Communication
+
+| ID | Edge Case | Handling |
+|----|-----------|----------|
+| EC10.1 | User sends inappropriate message | - Report message button<br>- Admin can view conversation<br>- Warning or ban sender |
+| EC10.2 | Messages not delivered | - In-app notification center as backup<br>- Email fallback for critical messages<br>- Status indicator (sent/delivered) |
+| EC10.3 | User blocks another user | - Prevent messaging<br>- Existing bookings still honored<br>- Support can override |
+| EC10.4 | Language barrier (French/English) | - MVP: assume bilingual Montreal<br>- No translation service<br>- Users responsible for communication |
+
+---
+
+## 3.11 Legal & Compliance
+
+| ID | Edge Case | Handling |
+|----|-----------|----------|
+| EC11.1 | Host doesn't have proper business license | - Terms of service: host responsible<br>- Disclaimer in signup<br>- No verification (MVP) |
+| EC11.2 | Injury occurs on court | - Liability waiver in terms<br>- Insurance disclaimer<br>- Host can add own rules |
+| EC11.3 | Noise complaints from neighbors | - Host sets rules<br>- Renter responsible for behavior<br>- Platform not liable |
+| EC11.4 | Tax reporting requirements | - Track host earnings<br>- Provide annual summary (v2)<br>- Host responsible for reporting |
+| EC11.5 | Minor books court without permission | - Terms require 18+<br>- No age verification (MVP)<br>- Liability on account holder |
+
+---
+
+This covers the main edge cases for a soccer court rental MVP in Montreal. Each has a practical handling approach that balances user experience with platform protection.
