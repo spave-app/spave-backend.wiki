@@ -24,6 +24,30 @@ Turn idle space into income with zero operational overhead. List once and get pa
 
 # 3. User Definition
 
+## 3.1 Renters
+
+Adults (primarily 20-45 range) who need spaces hourly: musicians, photographers, content creators, amateur sports teams, event organizers, etc. They value convenience, instant booking, and transparency.
+
+## 3.2 Hosts
+
+Space owners with underutilized rooms: studio owners, community centers, sports facility managers, commercial property owners with vacant retail/office space, even individuals with home studios. They want passive income without managing calls or payments. Alternatively, owners with active rental locations looking to book their dead hours and to increase revenue.
+
 # 4. MVP Core Features
 
+[TBD]
+
 # 5. Success Metrics
+
+## 5.1 Supply
+
+Objective: 50 active listings in Montreal within 30 days of launch
+
+## 5.2 Demand
+
+Objective: 30 completed bookings within 30 days of launch
+
+## 5.3 Retention
+
+Objective: at least 5 users with multiple bookings / 80% of listings active through the first month
+
+
