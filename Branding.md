@@ -54,6 +54,8 @@ Hosts:
 
 ## 5.2 Typography
 
+Primary font: apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif
+
 ## 5.3 Logo
 
 ## 5.4 Imagery
