@@ -38,12 +38,19 @@ Hosts:
 
 ## 5.1 Colors
 
-#76043D Crimson Violet - CTAs, links, selected states, logo
-#F7F7F7 Bright Snow - card backgrounds, search bars
-#FFFFFF White - main backgrounds
-#DDDDDD Alabaster Grey - borders, dividers
-#717171 Dim Grey - secondary text, labels
-#222222 Carbon Black - primary text, headings
+<img width="500" alt="Spave" src="https://github.com/user-attachments/assets/4a3a8cfd-9912-4eea-9ef1-2666b72c54b2" />
+
+**#76043D Crimson Violet** - CTAs, links, selected states, logo
+
+**#F7F7F7 Bright Snow** - card backgrounds, search bars
+
+**#FFFFFF White** - main backgrounds
+
+**#DDDDDD Alabaster Grey** - borders, dividers
+
+**#717171 Dim Grey** - secondary text, labels
+
+**#222222 Carbon Black** - primary text, headings
 
 ## 5.2 Typography
 
