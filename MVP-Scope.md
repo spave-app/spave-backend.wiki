@@ -50,4 +50,34 @@ Objective: 30 completed bookings within 30 days of launch
 
 Objective: at least 5 users with multiple bookings / 80% of listings active through the first month
 
+# 6 Competitors
 
+## 6.1 X
+
+### 6.1.1 Features
+
+### 6.1.2 Pricing Strategy
+
+### 6.1.3 Marketing
+
+### 6.1.4 Weaknesses
+
+## 6.2 X
+
+### 6.2.1 Features
+
+### 6.2.2 Pricing Strategy
+
+### 6.2.3 Marketing
+
+### 6.2.4 Weaknesses
+
+## 6.3 X
+
+### 6.3.1 Features
+
+### 6.3.2 Pricing Strategy
+
+### 6.3.3 Marketing
+
+### 6.3.4 Weaknesses
