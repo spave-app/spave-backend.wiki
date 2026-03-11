@@ -81,3 +81,67 @@ Objective: at least 5 users with multiple bookings / 80% of listings active thro
 ### 6.3.3 Marketing
 
 ### 6.3.4 Weaknesses
+
+# 7 Scope
+
+## 7.1 Launch Region
+
+**Montreal, Quebec** — one city only
+
+**Why:**
+- High commercial vacancy (5.2%) = supply ready
+- Dense, walkable neighborhoods ideal for testing
+- Strong creative community (music, photo, sports)
+- Manageable size to reach critical mass
+- You can personally onboard hosts
+
+---
+
+## 7.2 Space Types (MVP)
+
+**Launch with 3 categories:**
+
+| Category | Examples |
+|----------|----------|
+| Music | Rehearsal studios, practice rooms, recording spaces |
+| Photo/Video | Studios, content creation spaces, cyclorama walls |
+| Sports | Soccer (futsal), basketball, badminton, squash courts |
+
+**Why these three:**
+- Clear hourly use case
+- Existing supply in Montreal
+- Defined customer segments you can reach
+- Easy to verify quality (photos tell the story)
+
+**Out of scope for MVP:**
+- Event spaces (too complex)
+- Meeting rooms (crowded market)
+- Dance studios (add later)
+- Residential spaces (trust/safety)
+
+---
+
+## 7.3 Supply Target
+
+**50 active listings at launch**
+
+Breakdown:
+- 20 music studios
+- 15 photo studios
+- 15 sports courts
+
+**Quality bar (every listing must have):**
+- Minimum 5 photos
+- Clear hourly rate
+- Availability calendar filled
+- Complete amenities list
+- Host verified (email + phone)
+
+---
+
+## 7.4 Renter Target
+
+**Early adopters:**
+- Musicians needing practice space (20-35)
+- Content creators/photographers (20-40)
+- Amateur sports teams/organizers (25-45)
